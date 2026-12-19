@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://ciffpifv2xdtb"]
+
+[ext_resource type="Texture2D" uid="uid://c8fanng10cq4h" path="res://Sprites/santagame_tiles.png" id="1_jjgbg"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0db28"]
+texture = ExtResource("1_jjgbg")
+texture_region_size = Vector2i(256, 256)
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+0:1/0 = 0
+0:0/0 = 0
+1:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_jvcyf"]
+tile_size = Vector2i(256, 256)
+sources/0 = SubResource("TileSetAtlasSource_0db28")
+
+[node name="Node2D" type="Node2D" unique_id=1766850620]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=93118764]
+tile_map_data = PackedByteArray(0, 0, 254, 255, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 255, 255, 0, 0, 0, 0, 1, 0, 3, 0, 0, 0)
+tile_set = SubResource("TileSet_jvcyf")

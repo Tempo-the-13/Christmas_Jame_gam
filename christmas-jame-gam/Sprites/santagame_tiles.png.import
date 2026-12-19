@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c8fanng10cq4h"
-path="res://.godot/imported/santagame_tiles.png-c74d88cf550c234a33b02ec12a2b67a1.ctex"
+path="res://.godot/imported/santagame_tiles.png-4e9cb855989483491550c1e2d343b20a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://santagame_tiles.png"
-dest_files=["res://.godot/imported/santagame_tiles.png-c74d88cf550c234a33b02ec12a2b67a1.ctex"]
+source_file="res://Sprites/santagame_tiles.png"
+dest_files=["res://.godot/imported/santagame_tiles.png-4e9cb855989483491550c1e2d343b20a.ctex"]
 
 [params]
 
