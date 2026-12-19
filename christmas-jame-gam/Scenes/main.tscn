@@ -2,9 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://16t8ltv0tsls" path="res://Sprites/santagame_newtiles.png" id="1_jjgbg"]
 [ext_resource type="Shader" uid="uid://dts6wcrqp4x2c" path="res://Shaders/time.gdshader" id="1_kry3j"]
-[ext_resource type="Texture2D" uid="uid://hf5qdx2tydem" path="res://santa_sprites.png" id="2_8gbba"]
 [ext_resource type="Script" uid="uid://bhht7vtpbk3a0" path="res://Scenes/time.gd" id="2_kry3j"]
 [ext_resource type="Script" uid="uid://dg5wr8gr03d1x" path="res://Scripts/player.gd" id="3_jjvhh"]
+[ext_resource type="Texture2D" uid="uid://bo73nfbatp70p" path="res://santa_newsprites.png" id="4_kry3j"]
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_bo1nx"]
 tile_data = PackedInt32Array(0, 65537, 1, 65536, 65537, 2, 1, 65537, 2, 65537, 65537, 1)
@@ -88,7 +88,7 @@ follow_viewport_enabled = true
 
 [node name="Player" type="Sprite2D" parent="CanvasLayer2" unique_id=416383111]
 z_index = -1
-texture = ExtResource("2_8gbba")
+texture = ExtResource("4_kry3j")
 region_enabled = true
 region_rect = Rect2(0, 0, 256, 256)
 script = ExtResource("3_jjvhh")
