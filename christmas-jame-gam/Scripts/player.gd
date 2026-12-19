@@ -1,5 +1,6 @@
 extends Sprite2D
-@onready var accesibleSquares = $"../PlayerAccesSquare"
+@onready var accesibleSquares = $"../CanvasGroup/PlayerAccesSquare"
+@onready var camera = $"../Camera2D"
 
 @export var input_left : String = "left"
 @export var input_right : String = "right"
@@ -8,6 +9,12 @@ extends Sprite2D
 
 var dir := Vector2()
 var playerPosition := Vector2(0,0)
+var level := 0
+
+var cameraSettings = {
+	# "level": [center of present room, width of rooms (in tiles), zoom ] 
+	"0" : [Vector2(384,128), 6, Vector2(0.33, 0.33) ]
+}
 
 var regions = {
 	"right" = Rect2(0,0,256,256),
@@ -18,6 +25,8 @@ var regions = {
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	camera.offset = cameraSettings["0"][0]
+	camera.zoom = cameraSettings["0"][2]
 	pass # Replace with function body.
 
 func move():
@@ -39,6 +48,8 @@ func move():
 	else: 
 		playerPosition -= dir
 	dir = Vector2(0,0)
+
+	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	move()
