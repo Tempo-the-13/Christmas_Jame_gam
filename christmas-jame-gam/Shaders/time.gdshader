@@ -2,11 +2,16 @@ shader_type canvas_item;
 
 uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_nearest;
 uniform vec3 tint = vec3(0.01, 0.01, 0.2) ;
+uniform float grain_amount:hint_range(0.0, 1.0) = 0.0;
+uniform float grain_size: hint_range(0.0, 10.0) = 1.0;
 
 void fragment() {
     vec4 txt = textureLod(screen_texture, SCREEN_UV, 0.0); 
-    //COLOR = vec4(txt.rgb +(txt.rgb * tint), txt.a);
-	COLOR = vec4(tint,txt.a);
+	vec4 color = vec4(txt.rgb +(txt.rgb * tint), txt.a);
+	
+	float noise = (fract(sin(dot(UV, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) * 2.0;
+	color.rgb += noise * grain_amount * grain_size;
+    COLOR = clamp(color, 0.0, 1.0);
 }
 	// Called for every pixel the material is visible on.
 
