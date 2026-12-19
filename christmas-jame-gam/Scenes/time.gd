@@ -1,6 +1,6 @@
 extends ColorRect
 
-@onready var camera = $"../../Camera2D"
+@onready var camera = $"../../CanvasLayer2/Camera2D"
 
 signal warped_to_past
 signal warped_to_present
@@ -9,17 +9,17 @@ signal warped_to_future
 enum Age {Past, Present, Future}
 var Params = {
 	Age.Past: {
-		"tint" :Vector3(0.3, 0.1, -0.1),
-		"grain" : 0.1,
+		"tint" :Vector3(0.5, 0.1, -0.1),
+		"grain" : 0.05,
 		"saturation": 0.5,
 		},
 	Age.Present: {
 		"tint": Vector3.ZERO,
-		"grain": 0.05,
+		"grain": 0.02,
 		"saturation": 0.8,
 		},
 	Age.Future:{
-		"tint": Vector3(-0.1, 0.1, 0.1),
+		"tint": Vector3(-0.1, 0.05, 0.05),
 		"grain": 0.0,
 		"saturation": 1,
 		} 

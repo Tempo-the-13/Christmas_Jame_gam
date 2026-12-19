@@ -1,5 +1,5 @@
 extends Sprite2D
-@onready var accesibleSquares = $"../PlayerAccesSquare"
+@onready var accesibleSquares = $"../../CanvasLayer/PlayerAccesSquare"
 @onready var camera = $"../Camera2D"
 
 @export var input_left : String = "left"

@@ -3,7 +3,7 @@ shader_type canvas_item;
 uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_nearest;
 uniform vec3 tint = vec3(0.01, 0.01, 0.2) ;
 uniform float grain_amount:hint_range(0.0, 1.0) = 0.0;
-uniform float grain_size: hint_range(0.0, 10.0) = 1.0;
+uniform float grain_size: hint_range(0.0, 10.0) = 10.0;
 uniform float saturation: hint_range(0.0, 2.0) = 0;
 
 void fragment() {
