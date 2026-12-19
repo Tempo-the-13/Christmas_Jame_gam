@@ -9,6 +9,9 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_a82t3"]
 shader = ExtResource("1_kry3j")
 shader_parameter/tint = Vector3(0.01, 0.01, 0.2)
+shader_parameter/grain_amount = 0.0
+shader_parameter/grain_size = 1.0
+shader_parameter/saturation = 0.0
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_bo1nx"]
 tile_data = PackedInt32Array(0, 65537, 1, 65536, 65537, 2, 1, 65537, 2, 65537, 65537, 1)

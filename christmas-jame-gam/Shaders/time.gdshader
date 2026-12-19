@@ -4,10 +4,12 @@ uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_n
 uniform vec3 tint = vec3(0.01, 0.01, 0.2) ;
 uniform float grain_amount:hint_range(0.0, 1.0) = 0.0;
 uniform float grain_size: hint_range(0.0, 10.0) = 1.0;
+uniform float saturation: hint_range(0.0, 2.0) = 0;
 
 void fragment() {
     vec4 txt = textureLod(screen_texture, SCREEN_UV, 0.0); 
 	vec4 color = vec4(txt.rgb +(txt.rgb * tint), txt.a);
+	color.rgb = mix(vec3(dot(color.rgb, vec3(0.299, 0.587, 0.114))),color.rgb, saturation);
 	
 	float noise = (fract(sin(dot(UV, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) * 2.0;
 	color.rgb += noise * grain_amount * grain_size;

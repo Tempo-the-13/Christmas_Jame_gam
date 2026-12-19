@@ -11,14 +11,17 @@ var Params = {
 	Age.Past: {
 		"tint" :Vector3(0.3, 0.1, -0.1),
 		"grain" : 0.1,
+		"saturation": 0.5,
 		},
 	Age.Present: {
 		"tint": Vector3.ZERO,
 		"grain": 0.05,
+		"saturation": 0.8,
 		},
 	Age.Future:{
-		"tint": Vector3(-0.1, 0.2, 0.3),
-		"grain": 0.0
+		"tint": Vector3(-0.1, 0.1, 0.1),
+		"grain": 0.0,
+		"saturation": 1,
 		} 
 }
 
@@ -28,6 +31,7 @@ var mat := material as ShaderMaterial
 func _ready() -> void:
 	mat.set_shader_parameter("tint", Params[age]["tint"])
 	mat.set_shader_parameter("grain_amount", Params[age]["grain"])
+	mat.set_shader_parameter("saturation", Params[age]["saturation"])
 	set_process_unhandled_input(true)
 	pass # Replace with function body.
 
@@ -44,6 +48,7 @@ func change_time(dir):
 	age = new_age
 	mat.set_shader_parameter("tint", Params[age]["tint"])
 	mat.set_shader_parameter("grain_amount", Params[age]["grain"])
+	mat.set_shader_parameter("saturation", Params[age]["saturation"])
 	match age: 
 		Age.Past:
 			emit_signal("warped_to_past")
