@@ -11,7 +11,7 @@ void fragment() {
 	vec4 color = vec4(txt.rgb +(txt.rgb * tint), txt.a);
 	color.rgb = mix(vec3(dot(color.rgb, vec3(0.299, 0.587, 0.114))),color.rgb, saturation);
 	
-	float noise = (fract(sin(dot(UV, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) * 2.0;
+	float noise = (fract(sin(dot(UV, vec2(12.9898, 78.233))) * round(TIME*15.0) *8.5453) - 0.5) *1.5;
 	color.rgb += noise * grain_amount * grain_size;
     COLOR = clamp(color, 0.0, 1.0);
 }
