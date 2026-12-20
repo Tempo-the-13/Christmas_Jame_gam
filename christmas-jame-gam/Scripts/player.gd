@@ -46,23 +46,23 @@ func _unhandled_input(event: InputEvent) -> void:
 		shader.change_time(-1)
 	if moving:
 		return
-	var dir := Vector2i.ZERO
+	var dir := Vector2.ZERO
 	if event.is_action_pressed("left"):
-		dir = Vector2i(-1,0)
+		dir = Vector2(-1,0)
 	elif event.is_action_pressed("right"):
-		dir = Vector2i(1,0)
+		dir = Vector2(1,0)
 	elif event.is_action_pressed("up"):
-		dir = Vector2i(0,-1)
+		dir = Vector2(0,-1)
 	elif event.is_action_pressed("down"):
-		dir = Vector2i(0,1)
-	if dir != Vector2i.ZERO:
-		region_rect = regions[dir]
-		var target_pos := Vector2i(playerPosition) + dir
-		if accesibleSquares.get_cell_source_id(target_pos - Vector2i(1,1)) == -1:
+		dir = Vector2(0,1)
+	if dir != Vector2.ZERO:
+		region_rect = regions[Vector2i(dir)]
+		var target_pos := Vector2(playerPosition) + dir
+		if accesibleSquares.get_cell_source_id(target_pos - Vector2(1,1)) == -1:
 			return
-		if creates.has_cell(target_pos - Vector2i(1,1)):
+		if creates.has_cell(target_pos - Vector2(1,1)):
 			print("create there")
-			region_rect = push[dir]
+			region_rect = push[Vector2i(dir)]
 			await get_tree().create_timer(0.1).timeout
 			if not creates.is_pushable(target_pos + dir):
 				return
@@ -73,7 +73,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		var tween := create_tween()
 		tween.tween_property(self, "global_position", Vector2(playerPosition) * 256, 0.12)
 		tween.finished.connect(stopped_moving)
-		region_rect = regions[dir]
+		region_rect = regions[Vector2i(dir)]
 
 func stopped_moving():
 	moving = false
