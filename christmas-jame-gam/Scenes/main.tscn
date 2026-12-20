@@ -7,6 +7,8 @@
 [ext_resource type="Script" uid="uid://dg5wr8gr03d1x" path="res://Scripts/player.gd" id="3_jjvhh"]
 [ext_resource type="Texture2D" uid="uid://bo73nfbatp70p" path="res://Sprites/santa_newsprites.png" id="4_kry3j"]
 [ext_resource type="Script" uid="uid://bhht7vtpbk3a0" path="res://Scripts/time.gd" id="5_344ge"]
+[ext_resource type="Texture2D" uid="uid://bph4a8fnjkpnk" path="res://Sprites/MistletoeundZeitspruenge_UI.png" id="8_ynf5e"]
+[ext_resource type="Script" uid="uid://c64ei8n6o4t4d" path="res://Scenes/mistletoe.gd" id="9_hptm8"]
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_bo1nx"]
 tile_data = PackedInt32Array(0, 65537, 1, 65536, 65537, 2, 1, 65537, 2, 65537, 65537, 1)
@@ -141,4 +143,13 @@ script = ExtResource("3_jjvhh")
 
 [node name="Camera2D" type="Camera2D" parent="CanvasLayer2" unique_id=1390788695]
 offset = Vector2(384, 128)
-zoom = Vector2(0.2, 0.2)
+zoom = Vector2(0.3, 0.3)
+
+[node name="Mistletoe" type="Sprite2D" parent="CanvasLayer2" unique_id=1499650280]
+position = Vector2(1807, -500)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("8_ynf5e")
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 256)
+script = ExtResource("9_hptm8")
+MistletoeAmount = 7
