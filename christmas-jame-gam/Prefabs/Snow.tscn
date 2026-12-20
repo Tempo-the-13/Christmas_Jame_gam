@@ -7,4 +7,4 @@
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=686767933]
 texture = ExtResource("1_cjvvy")
 region_enabled = true
-region_rect = Rect2(0, 0, 256, 256)
+region_rect = Rect2(512, 10, 256, 256)

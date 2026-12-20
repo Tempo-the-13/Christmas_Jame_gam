@@ -2,11 +2,20 @@
 
 [ext_resource type="Texture2D" uid="uid://16t8ltv0tsls" path="res://Sprites/santagame_newtiles.png" id="1_jjgbg"]
 [ext_resource type="Shader" uid="uid://dts6wcrqp4x2c" path="res://Shaders/time.gdshader" id="1_kry3j"]
-[ext_resource type="Texture2D" uid="uid://bgtfb7vng8pev" path="res://Sprites/SantaSokoban_Objekten.png" id="2_6bp64"]
+[ext_resource type="PackedScene" uid="uid://om80dhilwxr3" path="res://Prefabs/Create.tscn" id="2_k12tt"]
 [ext_resource type="Script" uid="uid://rmgxf1qyd74n" path="res://Scripts/objects.gd" id="3_6bp64"]
+[ext_resource type="PackedScene" uid="uid://bungq7evhrbml" path="res://Prefabs/Water.tscn" id="3_h1bgf"]
 [ext_resource type="Script" uid="uid://dg5wr8gr03d1x" path="res://Scripts/player.gd" id="3_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://du5ubrlbt2lsf" path="res://Prefabs/Ice.tscn" id="4_b3802"]
 [ext_resource type="Texture2D" uid="uid://bo73nfbatp70p" path="res://Sprites/santa_newsprites.png" id="4_kry3j"]
 [ext_resource type="Script" uid="uid://bhht7vtpbk3a0" path="res://Scripts/time.gd" id="5_344ge"]
+[ext_resource type="PackedScene" uid="uid://bomany8ath2ld" path="res://Prefabs/Imp_future.tscn" id="5_fevyy"]
+[ext_resource type="PackedScene" uid="uid://bfk5xnq2twf1e" path="res://Prefabs/Imp_past.tscn" id="6_hibaj"]
+[ext_resource type="PackedScene" uid="uid://bcclgor26g7te" path="res://Prefabs/Imp_present.tscn" id="7_pdsj5"]
+[ext_resource type="PackedScene" uid="uid://cqx1jvndevuq8" path="res://Prefabs/Snow.tscn" id="8_ee4r6"]
+[ext_resource type="PackedScene" uid="uid://bencwlgcmhum6" path="res://Prefabs/Snowman_future.tscn" id="9_gt3je"]
+[ext_resource type="PackedScene" uid="uid://bch4ka7xssn0i" path="res://Prefabs/Snowman_past.tscn" id="10_3pmx8"]
+[ext_resource type="PackedScene" uid="uid://d1w6cubcb6ifo" path="res://Prefabs/Snowman_present.tscn" id="11_u50mg"]
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_bo1nx"]
 tile_data = PackedInt32Array(0, 65537, 1, 65536, 65537, 2, 1, 65537, 2, 65537, 65537, 1)
@@ -53,41 +62,21 @@ tile_size = Vector2i(256, 256)
 sources/1 = SubResource("TileSetAtlasSource_8gbba")
 pattern_0 = SubResource("TileMapPattern_bo1nx")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ynf5e"]
-texture = ExtResource("2_6bp64")
-texture_region_size = Vector2i(256, 256)
-0:0/0 = 0
-1:0/0 = 0
-2:0/0 = 0
-3:0/0 = 0
-4:0/0 = 0
-5:0/0 = 0
-6:0/0 = 0
-7:0/0 = 0
-8:0/0 = 0
-9:0/0 = 0
-0:1/0 = 0
-5:1/0 = 0
-6:1/0 = 0
-7:1/0 = 0
-8:1/0 = 0
-9:1/0 = 0
-0:2/0 = 0
-5:2/0 = 0
-6:2/0 = 0
-7:2/0 = 0
-8:2/0 = 0
-9:2/0 = 0
-6:3/0 = 0
-7:3/0 = 0
-8:3/0 = 0
-9:3/0 = 0
-1:1/0 = 0
-2:1/0 = 0
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_cbgmd"]
+scenes/1/scene = ExtResource("2_k12tt")
+scenes/2/scene = ExtResource("4_b3802")
+scenes/3/scene = ExtResource("5_fevyy")
+scenes/4/scene = ExtResource("6_hibaj")
+scenes/5/scene = ExtResource("7_pdsj5")
+scenes/6/scene = ExtResource("8_ee4r6")
+scenes/7/scene = ExtResource("9_gt3je")
+scenes/8/scene = ExtResource("10_3pmx8")
+scenes/9/scene = ExtResource("11_u50mg")
+scenes/10/scene = ExtResource("3_h1bgf")
 
 [sub_resource type="TileSet" id="TileSet_a82t3"]
 tile_size = Vector2i(256, 256)
-sources/0 = SubResource("TileSetAtlasSource_ynf5e")
+sources/1 = SubResource("TileSetScenesCollectionSource_cbgmd")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_a82t3"]
 shader = ExtResource("1_kry3j")
@@ -111,16 +100,17 @@ position = Vector2(128, 128)
 tile_map_data = PackedByteArray("AAD+//3/AQABAAEAAAD+//7/AQABAAIAAAD///3/AQABAAIAAAD+/wAAAQABAAIAAAD//wAAAQABAAEAAAD+/wEAAQABAAEAAAD+/wIAAQABAAIAAAD//wEAAQABAAIAAAD//wIAAQABAAEAAAAAAAEAAQABAAEAAAAAAAIAAQABAAIAAAABAAEAAQABAAIAAAABAAIAAQABAAEAAAAAAP//AQABAAEAAAABAP//AQABAAIAAAABAAAAAQABAAEAAAAAAP3/AQABAAEAAAAAAP7/AQABAAIAAAABAP3/AQABAAIAAAABAP7/AQABAAEAAAACAAEAAQABAAEAAAACAAIAAQABAAIAAAADAAEAAQABAAIAAAADAAIAAQABAAEAAAD/////AQACAAEAAAD+////AQABAAEAAAD///7/AQABAAEAAAAAAAAAAQABAAIAAAA=")
 tile_set = SubResource("TileSet_jvcyf")
 
-[node name="CreatesSpawnPoint" type="TileMapLayer" parent="CanvasLayer" unique_id=1972014597]
-z_index = -2
+[node name="ObjectSpawnPoint" type="TileMapLayer" parent="CanvasLayer" unique_id=1972014597]
 position = Vector2(128, 128)
-tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAD+////AAAAAAAAAAD///7/AAAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAD+////AQAAAAAAAQD///7/AQAAAAAAAQAAAAAAAQAAAAAAAQD//wIAAQAAAAAAAgACAAEAAQAAAAAAAgAAAAIAAQAAAAAABgABAP7/AQAAAAAABgAAAP3/AQAAAAAABgD+/wEAAQAAAAAAAwA=")
 tile_set = SubResource("TileSet_a82t3")
 
 [node name="Objects" type="Node2D" parent="CanvasLayer" unique_id=1499581620]
+z_index = 1
 script = ExtResource("3_6bp64")
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1772566054]
+z_index = 4
 material = SubResource("ShaderMaterial_a82t3")
 anchors_preset = 15
 anchor_right = 1.0
