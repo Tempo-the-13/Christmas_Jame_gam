@@ -35,11 +35,6 @@ func _ready() -> void:
 	set_process_unhandled_input(true)
 	pass # Replace with function body.
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("warp_future"):
-		change_time(1)
-	elif event.is_action_pressed("warp_past"):
-		change_time(-1)
 
 func change_time(dir):
 	var new_age = age + dir

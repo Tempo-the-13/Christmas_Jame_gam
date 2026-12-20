@@ -8,10 +8,10 @@ var creates_pos = {
 } #vector2 in tiles -> which create
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	load_level()
+	load_creates()
 	pass # Replace with function body.
 
-func load_level():
+func load_creates():
 	for create in CreatesSpawnPoints.get_used_cells():
 		var new_create = create_template.instantiate()
 		new_create.global_position = CreatesSpawnPoints.to_global(CreatesSpawnPoints.map_to_local(create))
@@ -25,7 +25,7 @@ func has_cell(cell):
 	return creates_pos.has(Vector2i(cell))
 
 func is_pushable(target_cell):
-	if	accesibleTiles.get_cell_source_id(target_cell - Vector2i(1,1)) != -1:
+	if	accesibleTiles.get_cell_source_id(target_cell - Vector2i(1,1)) != -1 and not creates_pos.has(target_cell- Vector2i.ONE):
 		return true
 
 func push(dir: Vector2i, target_pos: Vector2i):

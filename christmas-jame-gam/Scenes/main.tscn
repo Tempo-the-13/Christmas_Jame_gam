@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://16t8ltv0tsls" path="res://Sprites/santagame_newtiles.png" id="1_jjgbg"]
 [ext_resource type="Shader" uid="uid://dts6wcrqp4x2c" path="res://Shaders/time.gdshader" id="1_kry3j"]
 [ext_resource type="Texture2D" uid="uid://bgtfb7vng8pev" path="res://Sprites/SantaSokoban_Objekten.png" id="2_6bp64"]
-[ext_resource type="Script" uid="uid://rmgxf1qyd74n" path="res://Scripts/creates.gd" id="3_6bp64"]
+[ext_resource type="Script" uid="uid://rmgxf1qyd74n" path="res://Scripts/objects.gd" id="3_6bp64"]
 [ext_resource type="Script" uid="uid://dg5wr8gr03d1x" path="res://Scripts/player.gd" id="3_jjvhh"]
 [ext_resource type="Texture2D" uid="uid://bo73nfbatp70p" path="res://Sprites/santa_newsprites.png" id="4_kry3j"]
 [ext_resource type="Script" uid="uid://bhht7vtpbk3a0" path="res://Scripts/time.gd" id="5_344ge"]
@@ -117,11 +117,10 @@ position = Vector2(128, 128)
 tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAD+////AAAAAAAAAAD///7/AAAAAAAAAAA=")
 tile_set = SubResource("TileSet_a82t3")
 
-[node name="Creates" type="Node2D" parent="CanvasLayer" unique_id=1499581620]
+[node name="Objects" type="Node2D" parent="CanvasLayer" unique_id=1499581620]
 script = ExtResource("3_6bp64")
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1772566054]
-visible = false
 material = SubResource("ShaderMaterial_a82t3")
 anchors_preset = 15
 anchor_right = 1.0
