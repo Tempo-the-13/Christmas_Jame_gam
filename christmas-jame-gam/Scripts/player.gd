@@ -1,7 +1,8 @@
 extends Sprite2D
 @onready var accesibleSquares = $"../../CanvasLayer/PlayerAccesSquare"
 @onready var camera = $"../Camera2D"
-@onready var creates = $"../../CanvasLayer/Creates"
+@onready var creates = $"../../CanvasLayer/Objects"
+@onready var shader = $"../../CanvasLayer/ColorRect"
 
 @export var input_left : String = "left"
 @export var input_right : String = "right"
@@ -35,9 +36,14 @@ var push = {
 func _ready() -> void:
 	camera.offset = cameraSettings["0"][0]
 	camera.zoom = cameraSettings["0"][2]
+	print(shader, " ", shader.get_script())
 	pass # Replace with function body.
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("warp_future"):
+		shader.change_time(1)
+	elif event.is_action_pressed("warp_past"):
+		shader.change_time(-1)
 	if moving:
 		return
 	var dir := Vector2i.ZERO
