@@ -106,7 +106,7 @@ tile_set = SubResource("TileSet_jvcyf")
 
 [node name="ObjectSpawnPoint" type="TileMapLayer" parent="CanvasLayer" unique_id=1972014597]
 position = Vector2(128, 128)
-tile_map_data = PackedByteArray("AAD+////AQAAAAAAAQD///7/AQAAAAAAAQAAAAAAAQAAAAAAAQD//wIAAQAAAAAAAgACAAEAAQAAAAAAAgAAAAIAAQAAAAAABgABAP7/AQAAAAAABgAAAP3/AQAAAAAABgD+/wEAAQAAAAAAAwA=")
+tile_map_data = PackedByteArray("AAD+////AQAAAAAAAQD///7/AQAAAAAAAQAAAAAAAQAAAAAAAQD//wIAAQAAAAAAAgACAAEAAQAAAAAAAgAAAAIAAQAAAAAABgABAP7/AQAAAAAABgAAAP3/AQAAAAAABgA=")
 tile_set = SubResource("TileSet_a82t3")
 
 [node name="Objects" type="Node2D" parent="CanvasLayer" unique_id=1499581620]

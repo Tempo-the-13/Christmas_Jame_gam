@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://bungq7evhrbml"]
 
 [ext_resource type="Texture2D" uid="uid://bgtfb7vng8pev" path="res://Sprites/SantaSokoban_Objekten.png" id="1_klies"]
+[ext_resource type="Script" uid="uid://2jnjnh8xqwj6" path="res://Prefabs/Scripts/water.gd" id="1_vyfio"]
 
 [node name="Create" type="Node2D" unique_id=644288431]
+script = ExtResource("1_vyfio")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=686767933]
 texture = ExtResource("1_klies")

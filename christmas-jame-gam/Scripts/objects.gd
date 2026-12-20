@@ -42,6 +42,10 @@ func push(dir, target_pos):
 	var tween := create_tween()
 	tween.tween_property(crate, "global_position", Vector2(new_pos) * 256, 0.12)
 	
+func shift(dir):
+	for key in objects:
+		objects[key] = objects[key].shift(dir)
+
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
