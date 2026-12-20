@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bgtfb7vng8pev"
-path="res://.godot/imported/SantaSokoban_Objekten.png-7bc4c91738a715a99d4d3179b24d12e0.ctex"
+uid="uid://bo73nfbatp70p"
+path="res://.godot/imported/santa_newsprites.png-e2ddb1f9628ce9a94d3c728874f0de89.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://SantaSokoban_Objekten.png"
-dest_files=["res://.godot/imported/SantaSokoban_Objekten.png-7bc4c91738a715a99d4d3179b24d12e0.ctex"]
+source_file="res://Sprites/santa_newsprites.png"
+dest_files=["res://.godot/imported/santa_newsprites.png-e2ddb1f9628ce9a94d3c728874f0de89.ctex"]
 
 [params]
 
