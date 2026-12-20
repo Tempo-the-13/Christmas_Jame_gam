@@ -142,4 +142,4 @@ script = ExtResource("3_jjvhh")
 
 [node name="Camera2D" type="Camera2D" parent="CanvasLayer2" unique_id=1390788695]
 offset = Vector2(384, 128)
-zoom = Vector2(0.3, 0.3)
+zoom = Vector2(0.2, 0.2)
