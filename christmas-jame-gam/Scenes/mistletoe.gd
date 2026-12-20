@@ -3,7 +3,7 @@ extends Sprite2D
 @export var MistletoeAmount : int = 8
 
 
-func change_mistletoe(amount): #edge cases to note: if it's below 0 or over 8 ts will be bu-bu-buggin
+func change_mistletoe(amount):
 	MistletoeAmount+=amount
 	if MistletoeAmount <= 0:
 		MistletoeAmount=0
