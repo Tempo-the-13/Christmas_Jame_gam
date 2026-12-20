@@ -2,6 +2,8 @@ extends ColorRect
 
 @onready var camera = $"../../CanvasLayer2/Camera2D"
 
+@export var TimeArrows : Sprite2D
+
 signal warped_to_past
 signal warped_to_present
 signal warped_to_future
@@ -33,7 +35,11 @@ func _ready() -> void:
 	mat.set_shader_parameter("grain_amount", Params[age]["grain"])
 	mat.set_shader_parameter("saturation", Params[age]["saturation"])
 	set_process_unhandled_input(true)
-	pass # Replace with function body.
+	
+	#eif für die time_arrows:
+	warped_to_past.connect(TimeArrows.go_to_past)
+	warped_to_present.connect(TimeArrows.go_to_present)
+	warped_to_future.connect(TimeArrows.go_to_future)
 
 
 func change_time(dir):
