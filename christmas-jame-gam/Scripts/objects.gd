@@ -1,17 +1,35 @@
 extends Node2D
-@onready var accesibleTiles = $"../PlayerAccesSquare"
-@onready var SpawnPoints = $"../ObjectSpawnPoint"
-
-var Spawns := {
-	"Creates": preload("res://Prefabs/Create.tscn"),
-	"Water": preload("res://Prefabs/Water.tscn"),
-	"Ice": preload("res://Prefabs/Ice.tscn"),
-	"Snow": preload("res://Prefabs/Snow.tscn"),
+@onready var levels = {
+	1: preload("res://levels/level1.tscn"),
+	2: preload("res://levels/level2.tscn"),
 }
 
 var objects := {} 
+var levelID = 1
+var accesibleTiles: TileMapLayer
+var SpawnPoints: TileMapLayer 
 
 func _ready() -> void:
+	load_level(levelID)
+
+func get_level():
+	return levelID
+
+func set_level(new_levelID):
+	levelID = new_levelID
+
+func get_acces_tiles():
+	return accesibleTiles
+
+func load_level(id):
+	for entry in objects.values():
+		entry.queue_free()
+	objects = {}
+	
+	var level = levels[id].instantiate()
+	add_child(level)
+	SpawnPoints = level.get_node("ObjectSpawnPoint")
+	accesibleTiles = level.get_node("PlayerAccesSquare")
 	spawn_objects()
 
 

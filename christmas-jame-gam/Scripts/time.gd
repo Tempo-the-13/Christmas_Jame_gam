@@ -3,7 +3,7 @@ extends ColorRect
 @onready var camera = $"../../CanvasLayer2/Camera2D"
 @onready var objects = $"../Objects"
 
-@export var TimeArrows : Sprite2D
+@export var TimeArrows : TextureRect
 
 signal warped_to_past
 signal warped_to_present

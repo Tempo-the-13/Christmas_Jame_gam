@@ -5,7 +5,7 @@ func _ready() -> void:
 	pass # Replace with function body.
 
 func shift(dir):
-	var water = load("res://Prefabs/Water.tscn")
+	var water = load("res://Prefabs/objects/Water.tscn")
 	if dir == 1:
 		var new_water = water.instantiate()
 		get_parent().add_child(new_water)

@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://5hsi85ubqmay"]
+
+[ext_resource type="Script" uid="uid://btpwv2caihxmc" path="res://Prefabs/gifts/gift_yellow.gd" id="1_w7e4c"]
+[ext_resource type="Texture2D" uid="uid://bgtfb7vng8pev" path="res://Sprites/SantaSokoban_Objekten.png" id="2_ji73x"]
+
+[node name="GiftYellow" type="Node2D" unique_id=1053141162]
+script = ExtResource("1_w7e4c")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2030326190]
+texture = ExtResource("2_ji73x")
+region_enabled = true
+region_rect = Rect2(2304, 512, 256, 256)

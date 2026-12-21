@@ -7,7 +7,7 @@ func _ready() -> void:
 
 func shift(dir):
 	if dir == -1:
-		var ice = load("res://Prefabs/Ice.tscn")
+		var ice = load("res://Prefabs/objects/Ice.tscn")
 		var new_ice = ice.instantiate()
 		get_parent().add_child(new_ice)
 		new_ice.global_position = global_position

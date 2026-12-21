@@ -1,6 +1,6 @@
-extends Sprite2D
+extends TextureRect
 
-var TimePositions = [Vector2(-505.0,8.0),Vector2(-5.0,-12.0),Vector2(512.0,-5.0)] #past, present, future
+var TimePositions = [Vector2(-505.0,8.0),Vector2(0,0),Vector2(512.0,-5.0)] #past, present, future
 func go_to_past():
 	position = TimePositions[0]
 func go_to_present():

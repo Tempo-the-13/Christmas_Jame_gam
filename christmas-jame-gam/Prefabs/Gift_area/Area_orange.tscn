@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://7fmqfn58v0h2"]
+
+[ext_resource type="Script" uid="uid://dnead02sfkseq" path="res://Prefabs/Gift_area/area_orange.gd" id="1_im30r"]
+[ext_resource type="Texture2D" uid="uid://bgtfb7vng8pev" path="res://Sprites/SantaSokoban_Objekten.png" id="2_3l8aq"]
+
+[node name="AreaOrange" type="Node2D" unique_id=563443618]
+script = ExtResource("1_im30r")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=345956685]
+texture = ExtResource("2_3l8aq")
+region_enabled = true
+region_rect = Rect2(2304, 256, 256, 256)

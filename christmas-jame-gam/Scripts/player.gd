@@ -1,28 +1,24 @@
 extends Sprite2D
-@onready var accesibleSquares = $"../../CanvasLayer/PlayerAccesSquare"
+@onready var accesibleTiles: TileMapLayer
 @onready var camera = $"../Camera2D"
 @onready var creates = $"../../CanvasLayer/Objects"
 @onready var shader = $"../../CanvasLayer/ColorRect"
+@onready var objects = $"../../CanvasLayer/Objects"
 
-@export var input_left : String = "left"
-@export var input_right : String = "right"
-@export var input_up : String = "up"
-@export var input_down : String = "down"
-@export var pick_up : String = "pickup"
-
-@export var Mistletoe : Sprite2D
+@export var Mistletoe : TextureRect
 var has_pickedup : bool
 var held_object: Node2D
 
 var playerPosition := Vector2i(0,0)
-var level := 0
+var level : int
 var moving := false
 
 var direction #1=left, 2= up, 3= right, 4 = down
 
-var cameraSettings = {
-	# "level": [center of room, width of rooms (in tiles), zoom ] 
-	"0" : [Vector2i(384,128), 6, Vector2(0.33, 0.33) ]
+var levelSettings = {
+	# "level": [center of room, width of rooms (in tiles), zoom, player spawn tile ] 
+	1 : [Vector2i(384,128), 6, Vector2(0.33, 0.33), Vector2(-1,-1) ],
+	2 : [Vector2i(-384,-128), 10, Vector2(0.25, 0.25), Vector2(2,3) ]
 }
 
 var regions = {
@@ -40,12 +36,24 @@ var push = {
 	
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	on_level_change()
+	get_acces_tiles()
 	has_pickedup = false
-	camera.offset = cameraSettings["0"][0]
-	camera.zoom = cameraSettings["0"][2]
-	print(shader, " ", shader.get_script())
 	direction = 3 #da er am Anfang rechts schaut
 	
+func on_level_change():
+	set_level()
+	camera.position = levelSettings[level][0]
+	camera.zoom = levelSettings[level][2]
+	global_position = levelSettings[level][3]
+	
+func set_level():
+	level = objects.get_level()
+	
+func get_acces_tiles():
+	accesibleTiles = objects.get_acces_tiles()
+	print(accesibleTiles.get_used_cells())
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("warp_future"):
@@ -79,7 +87,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if dir != Vector2.ZERO:
 		region_rect = regions[Vector2i(dir)]
 		var target_pos := Vector2(playerPosition) + dir
-		if accesibleSquares.get_cell_source_id(target_pos - Vector2(1,1)) == -1:
+		if accesibleTiles.get_cell_source_id(target_pos - Vector2(1,1)) == -1:
 			return
 		if creates.has_cell(target_pos - Vector2(1,1)):
 			print("create there")
