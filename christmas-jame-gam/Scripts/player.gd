@@ -9,6 +9,7 @@ extends Sprite2D
 @export var input_up : String = "up"
 @export var input_down : String = "down"
 
+@export var Mistletoe : Sprite2D
 
 var playerPosition := Vector2i(0,0)
 var level := 0
@@ -41,9 +42,14 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("warp_future"):
-		shader.change_time(1)
+		if shader.change_time(1):
+			Mistletoe.change_mistletoe(-1)
+
 	elif event.is_action_pressed("warp_past"):
-		shader.change_time(-1)
+		if shader.change_time(-1):
+			Mistletoe.change_mistletoe(-1)
+		
+		
 	if moving:
 		return
 	var dir := Vector2.ZERO

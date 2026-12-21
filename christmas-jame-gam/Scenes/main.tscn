@@ -88,6 +88,7 @@ shader_parameter/tint = Vector3(0.01, 0.01, 0.2)
 shader_parameter/grain_amount = 0.0
 shader_parameter/grain_size = 1.0
 shader_parameter/saturation = 0.0
+shader_parameter/darken = 0.0
 
 [node name="Node2D" type="Node2D" unique_id=1766850620]
 
@@ -127,12 +128,13 @@ TimeArrows = NodePath("../../CanvasLayer2/TimeBar/TimeArrows")
 [node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=1511925331]
 follow_viewport_enabled = true
 
-[node name="Player" type="Sprite2D" parent="CanvasLayer2" unique_id=416383111]
+[node name="Player" type="Sprite2D" parent="CanvasLayer2" unique_id=416383111 node_paths=PackedStringArray("Mistletoe")]
 z_index = -1
 texture = ExtResource("4_kry3j")
 region_enabled = true
 region_rect = Rect2(0, 0, 256, 256)
 script = ExtResource("3_jjvhh")
+Mistletoe = NodePath("../Mistletoe")
 
 [node name="Camera2D" type="Camera2D" parent="CanvasLayer2" unique_id=1390788695]
 offset = Vector2(384, 128)

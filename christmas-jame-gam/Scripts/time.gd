@@ -50,20 +50,25 @@ func apply_shader():
 	mat.set_shader_parameter("saturation", Params[age]["saturation"])
 	mat.set_shader_parameter("darken", Params[age]["darken"])
 
-func change_time(dir):
+func change_time(dir) -> bool:
 	var new_age = age + dir
+
 	if new_age < Age.Past or new_age > Age.Future:
-		return
+		return false
+
 	objects.shift(dir)
 	age = new_age
 	apply_shader()
-	match age: 
+
+	match age:
 		Age.Past:
 			emit_signal("warped_to_past")
 		Age.Present:
 			emit_signal("warped_to_present")
 		Age.Future:
 			emit_signal("warped_to_future")
+
+	return true
 	
 
 #Should only happen on level change, need to implement level change logic first tho
