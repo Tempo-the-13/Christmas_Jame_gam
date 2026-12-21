@@ -8,12 +8,17 @@ extends Sprite2D
 @export var input_right : String = "right"
 @export var input_up : String = "up"
 @export var input_down : String = "down"
+@export var pick_up : String = "pickup"
 
 @export var Mistletoe : Sprite2D
+var has_pickedup : bool
+var held_object: Node2D
 
 var playerPosition := Vector2i(0,0)
 var level := 0
 var moving := false
+
+var direction #1=left, 2= up, 3= right, 4 = down
 
 var cameraSettings = {
 	# "level": [center of room, width of rooms (in tiles), zoom ] 
@@ -35,10 +40,12 @@ var push = {
 	
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	has_pickedup = false
 	camera.offset = cameraSettings["0"][0]
 	camera.zoom = cameraSettings["0"][2]
 	print(shader, " ", shader.get_script())
-	pass # Replace with function body.
+	direction = 3 #da er am Anfang rechts schaut
+	
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("warp_future"):
@@ -53,14 +60,22 @@ func _unhandled_input(event: InputEvent) -> void:
 	if moving:
 		return
 	var dir := Vector2.ZERO
+	if event.is_action_pressed("pick_up"):
+		pickupobject()
+		
 	if event.is_action_pressed("left"):
 		dir = Vector2(-1,0)
+		direction = 1
 	elif event.is_action_pressed("right"):
 		dir = Vector2(1,0)
+		direction = 3
 	elif event.is_action_pressed("up"):
 		dir = Vector2(0,-1)
+		direction = 2
 	elif event.is_action_pressed("down"):
 		dir = Vector2(0,1)
+		direction = 4
+		
 	if dir != Vector2.ZERO:
 		region_rect = regions[Vector2i(dir)]
 		var target_pos := Vector2(playerPosition) + dir
@@ -87,3 +102,48 @@ func stopped_moving():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	pass
+	
+	
+func pickupobject():
+	# 1L,2U,3R,4D
+	var target_cell := Vector2i(playerPosition)
+	match direction:
+		1:
+			target_cell += Vector2i(-1,0)
+		2:
+			target_cell += Vector2i(0,-1)
+		3:
+			target_cell += Vector2i(1,0)
+		4:
+			target_cell += Vector2i(0,1)
+	print("Direction: ", direction)
+	print("Player position: ", playerPosition)
+	print("Target cell: ", target_cell)
+	print("Object exists: ", creates.has_cell(target_cell))
+	print("Currently carrying: ", has_pickedup)
+
+	# PICK UP
+	if not has_pickedup:
+		var object_cell = Vector2(target_cell) - Vector2.ONE
+		if not creates.has_cell(object_cell):
+			return
+
+		held_object = creates.pickup(object_cell)
+		if held_object == null:
+			return
+			
+		held_object.set_meta("original_scale", held_object.scale)
+		held_object.reparent(self, true)
+		held_object.scale *= 0.5
+		held_object.position = Vector2(0, -180)
+		has_pickedup = true
+
+	# PLACE DOWN
+	else:
+		var object_cell = Vector2(target_cell) - Vector2.ONE
+		if not creates.can_place(object_cell):
+			return
+			
+		creates.place(held_object, object_cell)
+		held_object = null
+		has_pickedup = false

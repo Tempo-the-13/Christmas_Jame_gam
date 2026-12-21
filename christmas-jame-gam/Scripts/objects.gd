@@ -15,7 +15,7 @@ func _ready() -> void:
 	spawn_objects()
 
 
-func spawn_objects():
+func spawn_objects(): #might be here to check for picking it up
 	await get_tree().process_frame
 	var children = SpawnPoints.get_children()
 	for child in children:
@@ -45,6 +45,32 @@ func push(dir, target_pos):
 func shift(dir):
 	for key in objects:
 		objects[key] = objects[key].shift(dir)
+
+
+
+func pickup(cell):
+	if not objects.has(cell):
+		return null
+	var object = objects[cell]
+	objects.erase(cell)
+	return object
+
+
+func can_place(cell):
+	if accesibleTiles.get_cell_source_id(cell) == -1:
+		return false
+	if objects.has(cell):
+		return false
+	return true
+
+
+func place(object, cell):
+	objects[cell] = object
+	object.reparent(self)
+	object.scale = object.get_meta("original_scale")
+	object.global_position = (cell + Vector2.ONE) * 256
+
+
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
