@@ -116,11 +116,7 @@ func pickupobject():
 			target_cell += Vector2i(1,0)
 		4:
 			target_cell += Vector2i(0,1)
-	print("Direction: ", direction)
-	print("Player position: ", playerPosition)
-	print("Target cell: ", target_cell)
-	print("Object exists: ", creates.has_cell(target_cell))
-	print("Currently carrying: ", has_pickedup)
+
 
 	# PICK UP
 	if not has_pickedup:

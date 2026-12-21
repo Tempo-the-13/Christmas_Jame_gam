@@ -20,6 +20,8 @@
 [ext_resource type="PackedScene" uid="uid://d1w6cubcb6ifo" path="res://Prefabs/Snowman_present.tscn" id="11_u50mg"]
 [ext_resource type="Script" uid="uid://8fulunxfyx4f" path="res://Scenes/time_bar.gd" id="19_fevyy"]
 [ext_resource type="Script" uid="uid://beo0geq6ojf7r" path="res://Scenes/time_arrows.gd" id="19_hibaj"]
+[ext_resource type="VideoStream" uid="uid://cbtxy5ffvhd0d" path="res://Sprites/void_background.ogv" id="21_ee4r6"]
+[ext_resource type="Script" uid="uid://ctpsp2ef66oy5" path="res://Scenes/video_stream_player.gd" id="22_gt3je"]
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_bo1nx"]
 tile_data = PackedInt32Array(0, 65537, 1, 65536, 65537, 2, 1, 65537, 2, 65537, 65537, 1)
@@ -91,6 +93,18 @@ shader_parameter/saturation = 0.0
 shader_parameter/darken = 0.0
 
 [node name="Node2D" type="Node2D" unique_id=1766850620]
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=1278354376]
+texture_repeat = 2
+offset_left = -3311.0
+offset_top = -3914.0
+offset_right = 1809.0
+offset_bottom = 1206.0
+stream = ExtResource("21_ee4r6")
+speed_scale = 0.25
+autoplay = true
+loop = true
+script = ExtResource("22_gt3je")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=780356141]
 follow_viewport_enabled = true
