@@ -42,6 +42,7 @@ func _ready() -> void:
 	warped_to_past.connect(TimeArrows.go_to_past)
 	warped_to_present.connect(TimeArrows.go_to_present)
 	warped_to_future.connect(TimeArrows.go_to_future)
+	emit_signal("warped_to_present")
 
 
 func apply_shader():

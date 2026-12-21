@@ -11,4 +11,4 @@ func change_mistletoe(amount):
 	elif MistletoeAmount > 0:
 		if MistletoeAmount > 8:
 			MistletoeAmount = 8
-		self.region_rect = Rect2(abs(MistletoeAmount-8)*256.0,0.0,256.0,256.0)
+		self.region_rect = Rect2(abs(MistletoeAmount-7)*256.0,0.0,256.0,256.0)
