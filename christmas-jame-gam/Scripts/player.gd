@@ -36,11 +36,14 @@ var push = {
 	
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	on_level_change()
-	get_acces_tiles()
+	load_level()
 	has_pickedup = false
 	direction = 3 #da er am Anfang rechts schaut
-	
+
+func load_level():
+	on_level_change()
+	get_acces_tiles()
+
 func on_level_change():
 	set_level()
 	camera.position = levelSettings[level][0]

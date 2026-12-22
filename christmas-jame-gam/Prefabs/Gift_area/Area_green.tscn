@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://vxsgulffqyt5"]
 
-[ext_resource type="Script" uid="uid://cyoh5hbbl42rw" path="res://Prefabs/Gift_area/area_green.gd" id="1_26484"]
+[ext_resource type="Script" uid="uid://cyoh5hbbl42rw" path="res://Prefabs/Scripts/area_green.gd" id="1_26484"]
 [ext_resource type="Texture2D" uid="uid://bgtfb7vng8pev" path="res://Sprites/SantaSokoban_Objekten.png" id="2_b0scl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a82t3"]
+size = Vector2(256, 256)
 
 [node name="AreaGreen" type="Node2D" unique_id=1597800491]
 script = ExtResource("1_26484")
@@ -10,3 +13,8 @@ script = ExtResource("1_26484")
 texture = ExtResource("2_b0scl")
 region_enabled = true
 region_rect = Rect2(2048, 768, 256, 256)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1846230302]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=27890420]
+shape = SubResource("RectangleShape2D_a82t3")

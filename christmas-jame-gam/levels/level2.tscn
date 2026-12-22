@@ -4,13 +4,25 @@
 [ext_resource type="PackedScene" uid="uid://om80dhilwxr3" path="res://Prefabs/objects/Create.tscn" id="2_bekh1"]
 [ext_resource type="PackedScene" uid="uid://bungq7evhrbml" path="res://Prefabs/objects/Water.tscn" id="3_8bcou"]
 [ext_resource type="PackedScene" uid="uid://du5ubrlbt2lsf" path="res://Prefabs/objects/Ice.tscn" id="4_f7u7y"]
+[ext_resource type="PackedScene" uid="uid://c26o0gni83tlv" path="res://Prefabs/gifts/Gift_blue.tscn" id="4_sr7fn"]
+[ext_resource type="PackedScene" uid="uid://dt7kknueig01m" path="res://Prefabs/gifts/Gift_green.tscn" id="5_giimr"]
 [ext_resource type="PackedScene" uid="uid://bomany8ath2ld" path="res://Prefabs/objects/Imp_future.tscn" id="5_jq2cn"]
 [ext_resource type="PackedScene" uid="uid://bfk5xnq2twf1e" path="res://Prefabs/objects/Imp_past.tscn" id="6_a5s8o"]
+[ext_resource type="PackedScene" uid="uid://c1woh37rory84" path="res://Prefabs/gifts/Gift_orange.tscn" id="6_vuw6k"]
+[ext_resource type="PackedScene" uid="uid://dpx0lo5qkryvq" path="res://Prefabs/gifts/Gift_purple.tscn" id="7_erhed"]
 [ext_resource type="PackedScene" uid="uid://bcclgor26g7te" path="res://Prefabs/objects/Imp_present.tscn" id="7_ls4ot"]
+[ext_resource type="PackedScene" uid="uid://dvsnx6521vhlp" path="res://Prefabs/gifts/Gift_red.tscn" id="8_7a6c5"]
 [ext_resource type="PackedScene" uid="uid://cqx1jvndevuq8" path="res://Prefabs/objects/Snow.tscn" id="8_tx362"]
 [ext_resource type="PackedScene" uid="uid://bencwlgcmhum6" path="res://Prefabs/objects/Snowman_future.tscn" id="9_l7nqg"]
+[ext_resource type="PackedScene" uid="uid://5hsi85ubqmay" path="res://Prefabs/gifts/Gift_yellow.tscn" id="9_vrpbn"]
 [ext_resource type="PackedScene" uid="uid://bch4ka7xssn0i" path="res://Prefabs/objects/Snowman_past.tscn" id="10_w7ck5"]
 [ext_resource type="PackedScene" uid="uid://d1w6cubcb6ifo" path="res://Prefabs/objects/Snowman_present.tscn" id="11_2nn5w"]
+[ext_resource type="PackedScene" uid="uid://co8eg103tgdke" path="res://Prefabs/Gift_area/Area_blue.tscn" id="18_qisw3"]
+[ext_resource type="PackedScene" uid="uid://vxsgulffqyt5" path="res://Prefabs/Gift_area/Area_green.tscn" id="19_08mxr"]
+[ext_resource type="PackedScene" uid="uid://7fmqfn58v0h2" path="res://Prefabs/Gift_area/Area_orange.tscn" id="20_sxrw6"]
+[ext_resource type="PackedScene" uid="uid://cu73xsmf2segi" path="res://Prefabs/Gift_area/Area_purple.tscn" id="21_vko8m"]
+[ext_resource type="PackedScene" uid="uid://j7td7uint7yd" path="res://Prefabs/Gift_area/Area_red.tscn" id="22_jriot"]
+[ext_resource type="PackedScene" uid="uid://cbwv4new8ifpu" path="res://Prefabs/Gift_area/Area_yellow.tscn" id="23_hieke"]
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_bo1nx"]
 tile_data = PackedInt32Array(0, 65537, 1, 65536, 65537, 2, 1, 65537, 2, 65537, 65537, 1)
@@ -68,10 +80,28 @@ scenes/7/scene = ExtResource("9_l7nqg")
 scenes/8/scene = ExtResource("10_w7ck5")
 scenes/9/scene = ExtResource("11_2nn5w")
 scenes/10/scene = ExtResource("3_8bcou")
+scenes/11/scene = ExtResource("4_sr7fn")
+scenes/12/scene = ExtResource("5_giimr")
+scenes/13/scene = ExtResource("6_vuw6k")
+scenes/14/scene = ExtResource("7_erhed")
+scenes/15/scene = ExtResource("8_7a6c5")
+scenes/16/scene = ExtResource("9_vrpbn")
 
 [sub_resource type="TileSet" id="TileSet_y2yh2"]
 tile_size = Vector2i(256, 256)
 sources/1 = SubResource("TileSetScenesCollectionSource_c7q0f")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_nvdtl"]
+scenes/1/scene = ExtResource("18_qisw3")
+scenes/2/scene = ExtResource("19_08mxr")
+scenes/3/scene = ExtResource("20_sxrw6")
+scenes/4/scene = ExtResource("21_vko8m")
+scenes/5/scene = ExtResource("22_jriot")
+scenes/6/scene = ExtResource("23_hieke")
+
+[sub_resource type="TileSet" id="TileSet_e8ahx"]
+tile_size = Vector2i(256, 256)
+sources/0 = SubResource("TileSetScenesCollectionSource_nvdtl")
 
 [node name="Layers" type="Node2D" unique_id=423492740]
 
@@ -87,5 +117,10 @@ tile_set = SubResource("TileSet_b8bha")
 
 [node name="ObjectSpawnPoint" type="TileMapLayer" parent="." unique_id=1359947774]
 position = Vector2(128, 128)
-tile_map_data = PackedByteArray("AAACAAEAAQAAAAAAAgD6/wAAAQAAAAAAAQD8//7/AQAAAAAAAQD+//3/AQAAAAAAAQD6//3/AQAAAAAAAgD7//z/AQAAAAAAAgD8//v/AQAAAAAAAgD8//z/AQAAAAAAAgD7//3/AQAAAAAAAgD6//z/AQAAAAAAAgD6/wEAAQAAAAAAAgD5/wIAAQAAAAAAAgD6/wIAAQAAAAAAAgD8/wAAAQAAAAAAAQD8/wEAAQAAAAAACgD9//7/AQAAAAAACgA=")
+tile_map_data = PackedByteArray("AAACAAEAAQAAAAAAAgD6/wAAAQAAAAAAAQD8//7/AQAAAAAAAQD+//3/AQAAAAAAAQD6//3/AQAAAAAAAgD7//z/AQAAAAAAAgD8//v/AQAAAAAAAgD8//z/AQAAAAAAAgD7//3/AQAAAAAAAgD6//z/AQAAAAAAAgD6/wEAAQAAAAAAAgD5/wIAAQAAAAAAAgD6/wIAAQAAAAAAAgD8/wAAAQAAAAAAAQD8/wEAAQAAAAAACgD9//7/AQAAAAAACgABAP//AQAAAAAAEAABAPz/AQAAAAAADgD9//3/AQAAAAAADwD5/wAAAQAAAAAADQA=")
 tile_set = SubResource("TileSet_y2yh2")
+
+[node name="GiftAreas" type="TileMapLayer" parent="." unique_id=1833382882]
+position = Vector2(128, 128)
+tile_map_data = PackedByteArray("AAD5/wEAAAAAAAAAAwABAP3/AAAAAAAABAD8//3/AAAAAAAABQABAAEAAAAAAAAABgA=")
+tile_set = SubResource("TileSet_e8ahx")

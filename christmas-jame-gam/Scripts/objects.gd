@@ -1,5 +1,9 @@
 extends Node2D
-@onready var levels = {
+
+@onready var gifts = $"../Gifts"
+@onready var player = $"../../CanvasLayer2/Player"
+
+const levels = {
 	1: preload("res://levels/level1.tscn"),
 	2: preload("res://levels/level2.tscn"),
 }
@@ -8,28 +12,41 @@ var objects := {}
 var levelID = 1
 var accesibleTiles: TileMapLayer
 var SpawnPoints: TileMapLayer 
+var GiftAreas: TileMapLayer
 
 func _ready() -> void:
-	load_level(levelID)
+	gifts.change_level.connect(set_level)
+	load_level()
 
 func get_level():
 	return levelID
 
 func set_level(new_levelID):
 	levelID = new_levelID
+	load_level()
+	player.set_level()
+	player.load_level()
+	gifts.load_level()
 
 func get_acces_tiles():
 	return accesibleTiles
+	
+func get_gift_areas():
+	return GiftAreas
 
-func load_level(id):
-	for entry in objects.values():
-		entry.queue_free()
+func get_levels_amount():
+	return levels.size()
+
+func load_level():
+	for child in get_children():
+		child.queue_free()
 	objects = {}
 	
-	var level = levels[id].instantiate()
+	var level = levels[levelID].instantiate()
 	add_child(level)
 	SpawnPoints = level.get_node("ObjectSpawnPoint")
 	accesibleTiles = level.get_node("PlayerAccesSquare")
+	GiftAreas = level.get_node("GiftAreas")
 	spawn_objects()
 
 
@@ -61,6 +78,7 @@ func push(dir, target_pos):
 	tween.tween_property(crate, "global_position", Vector2(new_pos) * 256, 0.12)
 	
 func shift(dir):
+	print(objects)
 	for key in objects:
 		objects[key] = objects[key].shift(dir)
 

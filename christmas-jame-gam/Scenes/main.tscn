@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://dg5wr8gr03d1x" path="res://Scripts/player.gd" id="3_jjvhh"]
 [ext_resource type="Texture2D" uid="uid://bo73nfbatp70p" path="res://Sprites/santa_newsprites.png" id="4_kry3j"]
 [ext_resource type="Script" uid="uid://bhht7vtpbk3a0" path="res://Scripts/time.gd" id="5_344ge"]
+[ext_resource type="Script" uid="uid://b5llej3iym5dx" path="res://Scenes/gifts.gd" id="7_fdnlq"]
 [ext_resource type="Texture2D" uid="uid://bph4a8fnjkpnk" path="res://Sprites/MistletoeundZeitspruenge_UI.png" id="8_ynf5e"]
 [ext_resource type="Script" uid="uid://c64ei8n6o4t4d" path="res://Scenes/mistletoe.gd" id="9_hptm8"]
 [ext_resource type="Script" uid="uid://8fulunxfyx4f" path="res://Scenes/time_bar.gd" id="19_fevyy"]
@@ -69,6 +70,9 @@ grow_vertical = 2
 script = ExtResource("5_344ge")
 TimeArrows = NodePath("../../HUD/TimeBar/TimeArrows")
 
+[node name="Gifts" type="Node2D" parent="CanvasLayer" unique_id=979264036]
+script = ExtResource("7_fdnlq")
+
 [node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=1511925331]
 follow_viewport_enabled = true
 
@@ -82,7 +86,7 @@ Mistletoe = NodePath("../../HUD/Mistletoe")
 
 [node name="Camera2D" type="Camera2D" parent="CanvasLayer2" unique_id=1390788695]
 offset = Vector2(384, 128)
-zoom = Vector2(0.3, 0.3)
+zoom = Vector2(-2.68, -2.68)
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1555201158]
 layer = 4

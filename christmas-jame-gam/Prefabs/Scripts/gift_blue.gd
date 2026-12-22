@@ -5,9 +5,11 @@ extends Node2D
 func _ready() -> void:
 	pass # Replace with function body.
 
-
 func get_color():
-	return "purple"
+	return "blue"
+	
+func shift(x):
+	return self
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
